@@ -151,35 +151,6 @@ pre {
   display: grid; place-items: center; font-weight: 900; color: #fff;
   background: linear-gradient(135deg, var(--coral), var(--berry));
 }
-.ask {
-  margin-top: auto;
-  background: #fff;
-  border-radius: 24px;
-  padding: clamp(16px, 2.4vw, 28px);
-  border: 4px solid var(--sun);
-  box-shadow: 0 16px 36px rgba(255, 107, 74, .16);
-}
-.ask .who { color: var(--berry); font-weight: 900; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; }
-.ask h2 { margin-top: 6px; }
-.ask-how { color: var(--muted); font-size: clamp(15px, 1.5vw, 18px); }
-.reveal {
-  margin-top: 12px; border: 0; border-radius: 999px;
-  padding: 10px 18px; font-weight: 800; color: #fff;
-  background: linear-gradient(90deg, var(--grape), var(--berry));
-}
-.reveal:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.answer {
-  display: none; margin-top: 14px; padding: 12px 14px; border-radius: 16px;
-  background: #e9fff6; border: 3px solid var(--mint); font-size: clamp(16px, 1.6vw, 20px);
-}
-.ask.revealed .answer { display: block; animation: pop .35s ease; }
-.ask.revealed .reveal { background: #1c1433; }
-@keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.quiz { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.quiz .ask { margin: 0; padding: 12px 14px; border-width: 3px; }
-.quiz h3 { margin: 4px 0 8px; font-size: clamp(15px, 1.35vw, 18px); }
-.quiz .reveal { margin-top: 4px; padding: 7px 12px; }
-.quiz .answer { margin-top: 8px; font-size: clamp(14px, 1.2vw, 16px); }
 .hints {
   position: fixed; z-index: 20; left: 50%; bottom: 8px; transform: translateX(-50%);
   background: rgba(28, 20, 51, .88); color: #fff; border-radius: 999px;
@@ -243,7 +214,7 @@ pre {
   .slide { padding-bottom: 78px; }
 }
 @media (max-width: 640px) {
-  .g2, .g3, .g4, .split, .route, .quiz { grid-template-columns: 1fr; }
+  .g2, .g3, .g4, .split, .route { grid-template-columns: 1fr; }
   .navbtn { width: 36px; height: 36px; bottom: 12px; }
   h1 { font-size: 34px; }
   h2 { font-size: 26px; }
@@ -252,7 +223,7 @@ pre {
   .foot { bottom: 58px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .slide.active, .orbs i, .slide.active .rise, .slide.active .grid .card, .slide.active .route .card, .ask.revealed .answer, .caret { animation: none; }
+  .slide.active, .orbs i, .slide.active .rise, .slide.active .grid .card, .slide.active .route .card, .caret { animation: none; }
   .slide.leaving { display: none; animation: none; }
 }
 </style>
@@ -290,30 +261,29 @@ pre {
       <div class="card c-grape"><div class="num">5</div><b>Excel</b><span>pandas, openpyxl и мини-практика.</span></div>
     </div>
   </div>
-  <div class="foot"><span>Одна мысль на слайд</span><span>Вопросы залу — голосом или руками</span></div>
+  <div class="foot"><span>Одна мысль на слайд</span><span>Дальше — с чего начать</span></div>
   <aside class="notes">
     <b>Что сказать.</b> Идём по плану брифа: знакомство, установка, синтаксис, окружение, библиотеки, Excel, практика и шпаргалка.<br>
-    <b>Акцент.</b> По дороге будут вопросы залу. Ответ показываем после того, как аудитория ответит.<br>
-    <b>Переход.</b> Первый вопрос — про опыт с кодом.
+    <b>Акцент.</b> Каждый следующий блок опирается на предыдущий: без установленного Python нельзя запустить файл, без окружения нельзя спокойно ставить библиотеки.<br>
+    <b>Переход.</b> Сначала снимем страх старта.
   </aside>
 </section>
 
-<section class="slide" data-title="Вопрос залу · опыт">
-  <div class="topbar"><span>Вопрос залу</span><span class="counter"></span></div>
+<section class="slide" data-title="С чего начать">
+  <div class="topbar"><span>Знакомство</span><span class="counter"></span></div>
   <div class="body">
-    <div class="ask">
-      <div class="who">Ответьте вслух или поднимите руку</div>
-      <h2>Кто уже писал хотя бы одну строку кода?</h2>
-      <p class="ask-how">Можно на любом языке. Можно никогда. Оба ответа здесь уместны.</p>
-      <button type="button" class="reveal">Показать ответ ведущего</button>
-      <div class="answer"><b>Опора для зала.</b> Python как раз рассчитан на старт: читаемый синтаксис и быстрый результат уже на первой программе. Опыт с другим языком помогает, но для этого урока не обязателен.</div>
+    <h2>Для старта не нужен<br><span class="accent">опыт с другим языком</span></h2>
+    <div class="grid g3">
+      <div class="card c-sun"><b>Можно с нуля</b><p>Python рассчитан на новичков: синтаксис простой и читаемый. Опыт с другим языком помогает, но для этого урока не обязателен.</p></div>
+      <div class="card c-mint"><b>Быстрый результат</b><p>Первая программа — одна строка. Её можно сохранить и сразу запустить, без отдельной долгой сборки проекта.</p></div>
+      <div class="card c-coral"><b>Частая ошибка</b><p>Ждать, пока «выучу весь язык», и только потом открыть редактор. Минимум этого урока как раз собирается руками: установка, файл, запуск.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Enter или R — показать ответ</span><span>Потом листайте дальше</span></div>
+  <div class="foot"><span>Сначала рабочий результат</span><span>Потом разберём, что такое Python</span></div>
   <aside class="notes">
-    <b>Что сказать.</b> Дайте залу 10–15 секунд. Не оценивайте ответы. Если большинство новички — замедлите синтаксис. Если много опытных — ускорьте установку и задержитесь на venv.<br>
-    <b>Акцент.</b> Поднимите руку сами, если в зале тихо.<br>
-    <b>Переход.</b> Разберём, что именно мы называем Python.
+    <b>Что сказать.</b> Если в зале есть люди с опытом, им этот урок всё равно полезен как карта окружения и Excel. Новичкам важно услышать, что старт не требует предварительного курса.<br>
+    <b>Акцент.</b> Не обещайте, что за час человек станет разработчиком. Обещайте понятный первый маршрут.<br>
+    <b>Переход.</b> Теперь четыре свойства языка из брифа.
   </aside>
 </section>
 
@@ -322,11 +292,12 @@ pre {
   <div class="body">
     <h2>Python — язык,<br><span class="accent">который читается почти как текст</span></h2>
     <div class="grid g2">
-      <div class="card c-sun"><b>Высокоуровневый</b><p>Язык общего назначения: им пишут сайты, расчёты, скрипты и учебные программы.</p></div>
-      <div class="card c-mint"><b>Простой синтаксис</b><p>Меньше служебных символов. Новичку проще увидеть, что делает код.</p></div>
-      <div class="card c-sky"><b>Интерпретируемый</b><p>Программа выполняется построчно. Отдельный шаг компиляции перед запуском не нужен.</p></div>
-      <div class="card c-berry"><b>Кроссплатформенный</b><p>Один и тот же подход работает на Windows, macOS и Linux.</p></div>
+      <div class="card c-sun"><b>Высокоуровневый</b><p>Язык общего назначения. Им пишут сайты, расчёты, скрипты и учебные программы, не начиная с устройства процессора.</p></div>
+      <div class="card c-mint"><b>Простой синтаксис</b><p>Меньше служебных символов, чем во многих других языках. Новичку проще прочитать строку и понять, что она делает.</p></div>
+      <div class="card c-sky"><b>Интерпретируемый</b><p>Код выполняется построчно. Отдельная компиляция перед запуском не нужна: написали файл, запустили, увидели ошибку, поправили.</p></div>
+      <div class="card c-berry"><b>Кроссплатформенный</b><p>Один и тот же подход работает на Windows, macOS и Linux. Меняется в основном способ установки, не сам язык.</p></div>
     </div>
+    <p class="lead" style="margin-top:12px">Язык создал Гвидо ван Россум, первая версия вышла в 1991 году. На этом уроке говорим о Python 3.</p>
   </div>
   <div class="foot"><span>Общего назначения</span><span>Старт без долгой настройки мышления</span></div>
   <aside class="notes">
@@ -341,37 +312,37 @@ pre {
   <div class="body">
     <h2>Один язык —<br><span class="accent">много рабочих сцен</span></h2>
     <div class="grid g3">
-      <div class="card c-sky"><b>Веб</b><p>Сайты и сервисы на Django и Flask.</p></div>
-      <div class="card c-mint"><b>Данные и наука</b><p>Таблицы, расчёты и графики: pandas, NumPy.</p></div>
-      <div class="card c-grape"><b>Машинное обучение</b><p>Модели и эксперименты вокруг данных.</p></div>
-      <div class="card c-sun"><b>Автоматизация</b><p>Скрипты, в том числе работа с Excel.</p></div>
-      <div class="card c-coral"><b>Проверки и боты</b><p>Тесты, чат-боты, мелкие помощники.</p></div>
-      <div class="card c-berry"><b>Игры</b><p>Учебные и простые игровые проекты.</p></div>
+      <div class="card c-sky"><b>Веб</b><p>Сайты и сервисы собирают на Django и Flask. Это одна из рабочих областей языка.</p></div>
+      <div class="card c-mint"><b>Данные и наука</b><p>Таблицы, расчёты и графики делают с pandas и NumPy. Позже на уроке pandas откроет Excel.</p></div>
+      <div class="card c-grape"><b>Машинное обучение</b><p>Модели и эксперименты вокруг данных. Для старта достаточно знать, что такая область есть.</p></div>
+      <div class="card c-sun"><b>Автоматизация</b><p>Скрипты снимают ручную работу, в том числе с таблицами Excel. Это ближайшая польза урока.</p></div>
+      <div class="card c-coral"><b>Проверки и боты</b><p>Тесты, чат-боты и мелкие помощники. Их тоже пишут на той же базе: переменные, условия, файлы.</p></div>
+      <div class="card c-berry"><b>Игры</b><p>Учебные и простые игровые проекты. Язык общий, меняется только набор библиотек.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Универсальность</span><span>Дальше — вопрос залу</span></div>
+  <div class="foot"><span>Не нужно осваивать все области сразу</span><span>Дальше — зачем этот минимум</span></div>
   <aside class="notes">
     <b>Что сказать.</b> Не нужно становиться специалистом во всех областях. На этом уроке ближе всего автоматизация и Excel.<br>
     <b>Акцент.</b> Одна и та же база — переменные, функции, файлы — переносится между этими сценами.<br>
-    <b>Переход.</b> Спросите, где аудитория уже видела Python.
+    <b>Переход.</b> Сузим пользу до задачи, которую можно повторить после урока.
   </aside>
 </section>
 
-<section class="slide" data-title="Вопрос залу · где встречали">
-  <div class="topbar"><span>Вопрос залу</span><span class="counter"></span></div>
+<section class="slide" data-title="Зачем этот минимум">
+  <div class="topbar"><span>Знакомство</span><span class="counter"></span></div>
   <div class="body">
-    <div class="ask">
-      <div class="who">Ответьте вслух</div>
-      <h2>Где вы уже встречали Python или его результат?</h2>
-      <p class="ask-how">Сайт, таблица, бот, учебный курс, чужой скрипт на работе — подойдёт любой след.</p>
-      <button type="button" class="reveal">Показать ответ ведущего</button>
-      <div class="answer"><b>Опора для зала.</b> Часто Python уже стоит «за кадром»: обработка таблиц, выгрузки, боты, учебные ноутбуки. Даже если язык не называли, задача могла быть именно такой — взять данные, посчитать, сохранить результат.</div>
+    <h2>Ближайшая польза —<br><span class="accent">меньше ручной работы с файлами</span></h2>
+    <div class="grid g3">
+      <div class="card c-sun"><b>Взять данные</b><p>Программа открывает таблицу, а не заставляет копировать строки руками.</p></div>
+      <div class="card c-mint"><b>Посчитать</b><p>Фильтр, сумма, новая колонка. Один и тот же расчёт можно повторить на новом файле.</p></div>
+      <div class="card c-sky"><b>Сохранить результат</b><p>На выходе снова файл, который можно открыть и проверить глазами.</p></div>
     </div>
+    <div class="card c-grape" style="margin-top:12px"><b>Почему не начинать со всех областей</b><p>Веб, боты и машинное обучение опираются на ту же базу. Сначала язык, установка и один понятный файл. Иначе новичок тонет в названиях библиотек.</p></div>
   </div>
-  <div class="foot"><span>Соберите 2–3 ответа из зала</span><span>Enter или R — ответ</span></div>
+  <div class="foot"><span>Автоматизация и Excel — финал урока</span><span>Сначала Python должен запуститься</span></div>
   <aside class="notes">
-    <b>Что сказать.</b> Запишите на словах 2–3 примера из зала и вернитесь к ним в блоке про Excel или автоматизацию.<br>
-    <b>Акцент.</b> Свяжите ответ с ближайшей пользой: меньше ручной работы с файлами.<br>
+    <b>Что сказать.</b> Часто Python уже стоит за кадром: обработка таблиц, выгрузки, учебные ноутбуки. Даже если язык не называли, задача могла быть такой: взять данные, посчитать, сохранить.<br>
+    <b>Акцент.</b> Этот урок не закрывает все области. Он даёт маршрут до рабочего файла.<br>
     <b>Переход.</b> Чтобы это повторить, Python нужно поставить.
   </aside>
 </section>
@@ -397,9 +368,9 @@ pre {
   <div class="body">
     <h2>Берите установщик<br><span class="accent">с python.org</span></h2>
     <div class="grid g3">
-      <div class="card c-sky"><b>Источник</b><p>Раздел Downloads на официальном сайте python.org.</p></div>
-      <div class="card c-mint"><b>Версия</b><p>Последняя стабильная ветка Python 3.x. Учебные примеры этого урока рассчитаны на неё.</p></div>
-      <div class="card c-sun"><b>Системы</b><p>Есть сборки для Windows, macOS и Linux.</p></div>
+      <div class="card c-sky"><b>Источник</b><p>Раздел Downloads на официальном сайте python.org. Так вы получаете обычный установщик, а не случайную сборку.</p></div>
+      <div class="card c-mint"><b>Версия</b><p>Последняя стабильная ветка Python 3.x. Примеры этого урока рассчитаны на неё. Python 2 для старта не нужен.</p></div>
+      <div class="card c-sun"><b>Системы</b><p>Есть сборки для Windows, macOS и Linux. Скачивайте установщик именно для своей системы.</p></div>
     </div>
     <p class="lead" style="margin-top:14px">После установки откройте терминал и проверьте: <code>python --version</code> или <code>python3 --version</code>.</p>
   </div>
@@ -422,29 +393,29 @@ pre {
     </div>
     <div class="card c-grape" style="margin-top:12px"><b>Проверка</b><p>В терминале: <code>python --version</code> или <code>python3 --version</code>. На экране должна появиться версия 3.</p></div>
   </div>
-  <div class="foot"><span>PATH на Windows — обязательный жест</span><span>Дальше вопрос залу</span></div>
+  <div class="foot"><span>PATH на Windows нужен, чтобы команда нашлась</span><span>Дальше — проверка версии</span></div>
   <aside class="notes">
     <b>Что сказать.</b> На Windows самая частая ошибка — забытый PATH. Тогда python «не является командой». Лечится переустановкой с галочкой или правкой PATH.<br>
     <b>Акцент.</b> python и python3 на одной машине могут указывать на разные программы. Пусть каждый проверит ту команду, которой будет пользоваться.<br>
-    <b>Переход.</b> Вопрос залу про команду проверки.
+    <b>Переход.</b> Покажем саму проверку и типичный сбой.
   </aside>
 </section>
 
-<section class="slide" data-title="Вопрос залу · версия">
-  <div class="topbar"><span>Вопрос залу</span><span class="counter"></span></div>
+<section class="slide" data-title="Проверка установки">
+  <div class="topbar"><span>Установка</span><span class="counter"></span></div>
   <div class="body">
-    <div class="ask">
-      <div class="who">Ответьте вслух</div>
-      <h2>Какой командой проверить, что Python установлен?</h2>
-      <p class="ask-how">Достаточно назвать команду, которую наберёте в терминале.</p>
-      <button type="button" class="reveal">Показать ответ</button>
-      <div class="answer"><b>Ответ.</b> <code>python --version</code> или <code>python3 --version</code>. Если команда не находится на Windows, почти всегда не отмечен Add Python to PATH.</div>
+    <h2>Установка считается готовой,<br><span class="accent">когда терминал показывает версию</span></h2>
+    <div class="grid g3">
+      <div class="card c-sky"><b>Команда</b><p><code>python --version</code> или <code>python3 --version</code>. На экране должна появиться версия 3.</p></div>
+      <div class="card c-coral"><b>Частая ошибка</b><p>На Windows команда не находится. Почти всегда при установке не отметили Add Python to PATH.</p></div>
+      <div class="card c-sun"><b>Почему это важно</b><p>Пока терминал не видит Python, нельзя запустить hello.py и нельзя создать окружение. Сначала проверка, потом код.</p></div>
     </div>
+    <div class="card c-mint" style="margin-top:12px"><b>Если нашлась не та программа</b><p>python и python3 могут указывать на разные установки. Пользуйтесь той командой, которая показывает Python 3, и дальше запускайте файлы ею же.</p></div>
   </div>
-  <div class="foot"><span>Пусть зал произнесёт команду хором</span><span>Enter или R — ответ</span></div>
+  <div class="foot"><span>Сначала версия, потом редактор</span><span>pip --version проверяет установщик пакетов, не сам язык</span></div>
   <aside class="notes">
-    <b>Что сказать.</b> Попросите назвать команду, затем покажите ответ. Если кто-то скажет pip --version — похвалите, но верните к проверке самого интерпретатора.<br>
-    <b>Переход.</b> Код удобнее писать в редакторе, а не в блокноте терминала.
+    <b>Что сказать.</b> Покажите команду на экране и попросите каждого выполнить её у себя, если компьютеры открыты. pip --version полезен позже, но сначала нужен сам интерпретатор.<br>
+    <b>Переход.</b> Код удобнее писать в редакторе.
   </aside>
 </section>
 
@@ -464,7 +435,7 @@ pre {
       </tbody>
     </table>
   </div>
-  <div class="foot"><span>Новичку: VS Code или Thonny</span><span>Для данных: Jupyter или Colab</span></div>
+  <div class="foot"><span>Новичку: VS Code или Thonny. Редактор не заменяет установленный Python</span><span>Для данных: Jupyter или Colab</span></div>
   <aside class="notes">
     <b>Что сказать.</b> Совет из брифа: новичку подойдёт VS Code или Thonny, для работы с данными лучше Jupyter или Colab. IDLE уже лежит рядом с Python и годится, чтобы просто запустить пример.<br>
     <b>Акцент.</b> Редактор не заменяет установленный Python. Colab исключение: интерпретатор уже в облаке.<br>
@@ -498,10 +469,10 @@ pre {
         <pre data-type>print("Привет, мир!")</pre>
       </div>
       <ol class="steps">
-        <li>Сохраните код в файл <b>hello.py</b></li>
-        <li>Откройте терминал в папке с файлом</li>
-        <li>Запустите: <b>python hello.py</b></li>
-        <li>На экране появится: Привет, мир!</li>
+        <li>Сохраните код в файл <b>hello.py</b>. Расширение .py говорит системе, что это программа Python.</li>
+        <li>Откройте терминал в папке с файлом. Иначе команда не найдёт hello.py.</li>
+        <li>Запустите: <b>python hello.py</b>. print показывает текст, кавычки держат строку.</li>
+        <li>На экране появится: Привет, мир! Если команда не находится, вернитесь к проверке версии.</li>
       </ol>
     </div>
   </div>
@@ -526,8 +497,9 @@ height = 1.68        # дробное число (float)
 is_student = True    # логический тип (bool)</pre>
       </div>
       <div class="grid">
-        <div class="card c-sun"><b>Тип выбирается сам</b><p>Пишете значение, Python понимает, строка это или число.</p></div>
+        <div class="card c-sun"><b>Тип выбирается сам</b><p>Пишете значение, Python понимает, строка это или число. Отдельно объявлять тип не нужно.</p></div>
         <div class="card c-mint"><b>Комментарий</b><p>Всё после символа # — пояснение для человека. Программа эту часть пропускает.</p></div>
+        <div class="card c-coral"><b>Частые ошибки</b><p>True пишут с большой буквы. Дробь отделяют точкой, не запятой. Знак = кладёт значение в имя, это не вопрос «равно ли».</p></div>
       </div>
     </div>
   </div>
@@ -556,7 +528,7 @@ for i in range(3):
     print("Повтор", i)</pre>
     </div>
   </div>
-  <div class="foot"><span>input читает строку</span><span>if ветвит · for повторяет</span></div>
+  <div class="foot"><span>input всегда возвращает текст. len считает длину</span><span>range(3) даёт 0, 1, 2 — счёт с нуля</span></div>
   <aside class="notes">
     <b>Что сказать.</b> input всегда возвращает текст. len считает длину. range(3) даёт 0, 1, 2 — три повтора, счёт с нуля.<br>
     <b>Акцент.</b> Строки внутри if, else и for сдвинуты вправо. Это и есть структура программы.<br>
@@ -602,9 +574,9 @@ def greet(name):
 print(greet("Анна"))</pre>
       </div>
       <div class="grid">
-        <div class="card c-sky"><b>Список</b><p>Упорядоченный набор. Удобно хранить несколько фруктов или строк таблицы.</p></div>
-        <div class="card c-grape"><b>Словарь</b><p>Пары «ключ: значение». Удобно описать человека: имя и возраст.</p></div>
-        <div class="card c-sun"><b>Функция</b><p>Переиспользуемый блок. greet принимает имя и возвращает готовую фразу.</p></div>
+        <div class="card c-sky"><b>Список</b><p>Упорядоченный набор в квадратных скобках. Удобно хранить несколько фруктов или строк.</p></div>
+        <div class="card c-grape"><b>Словарь</b><p>Пары «ключ: значение» в фигурных скобках. Удобно описать человека: имя и возраст.</p></div>
+        <div class="card c-sun"><b>Функция</b><p>Сначала def, потом вызов. return отдаёт результат, print только показывает его. Тело функции тоже с отступом.</p></div>
       </div>
     </div>
   </div>
@@ -697,28 +669,27 @@ matplotlib==3.9.0</pre>
       </div>
     </div>
   </div>
-  <div class="foot"><span>Файл лежит в корне проекта</span><span>Дальше вопрос залу</span></div>
+  <div class="foot"><span>Файл лежит в корне проекта</span><span>Дальше — что хранить рядом с кодом</span></div>
   <aside class="notes">
     <b>Что сказать.</b> Файл кладут в корень проекта и хранят в Git, а папку venv в репозиторий не добавляют. На другой машине создают своё окружение и ставят зависимости из файла.<br>
     <b>Акцент.</b> freeze снимает слепок того, что стоит сейчас. Его делают из активированного окружения.<br>
-    <b>Переход.</b> Проверим, что зал запомнил правило Git.
+    <b>Переход.</b> Отдельно зафиксируем правило Git.
   </aside>
 </section>
 
-<section class="slide" data-title="Вопрос залу · Git и venv">
-  <div class="topbar"><span>Вопрос залу</span><span class="counter"></span></div>
+<section class="slide" data-title="Что хранить в проекте">
+  <div class="topbar"><span>Окружение</span><span class="counter"></span></div>
   <div class="body">
-    <div class="ask">
-      <div class="who">Поднимите руку за один вариант</div>
-      <h2>Что кладём в Git: папку venv или requirements.txt?</h2>
-      <p class="ask-how">Можно крикнуть «папка» или «файл».</p>
-      <button type="button" class="reveal">Показать ответ</button>
-      <div class="answer"><b>Ответ.</b> В Git кладут requirements.txt. Папку venv в репозиторий не добавляют: она тяжёлая, привязана к компьютеру и заново собирается командами venv и pip install -r requirements.txt.</div>
+    <h2>В Git кладут список библиотек,<br><span class="accent">а папку venv собирают заново</span></h2>
+    <div class="grid g2">
+      <div class="card c-mint"><b>Хранить: requirements.txt</b><p>Файл лежит в корне проекта. По нему на другом компьютере ставят те же библиотеки командой pip install -r requirements.txt.</p></div>
+      <div class="card c-coral"><b>Не хранить: папку venv</b><p>Она тяжёлая и привязана к этому компьютеру. Её создают снова: python -m venv venv, затем установка из файла.</p></div>
     </div>
+    <div class="card c-sun" style="margin-top:12px"><b>Почему так</b><p>Коллеге нужен код и список зависимостей. Тысячи файлов окружения ему не помогают: на новой машине окружение всё равно собирают заново.</p></div>
   </div>
-  <div class="foot"><span>Файл — да, папка окружения — нет</span><span>Enter или R — ответ</span></div>
+  <div class="foot"><span>requirements.txt — да</span><span>Папка venv в репозиторий не входит</span></div>
   <aside class="notes">
-    <b>Что сказать.</b> Это прямой докладческий акцент из брифа. Если зал сомневается, спросите: «Нужно ли отправлять коллеге тысячи файлов окружения, если можно отправить список?»<br>
+    <b>Что сказать.</b> Это прямой акцент из брифа. freeze делают после установки и только из активного окружения, иначе в файл попадёт не тот набор.<br>
     <b>Переход.</b> Сами библиотеки живут в каталоге PyPI и ставятся через pip.
   </aside>
 </section>
@@ -832,13 +803,13 @@ print(data)</pre>
   <div class="body">
     <h2>Семь шагов<br><span class="accent">обычного проекта</span></h2>
     <ol class="steps">
-      <li>Создать папку проекта</li>
-      <li>Создать окружение: python -m venv venv</li>
-      <li>Активировать окружение</li>
-      <li>Установить библиотеки: pip install …</li>
-      <li>Написать код в VS Code или PyCharm</li>
-      <li>Сохранить зависимости: pip freeze &gt; requirements.txt</li>
-      <li>Запустить программу: python main.py</li>
+      <li>Создать папку проекта. Так код, окружение и файлы лежат вместе.</li>
+      <li>Создать окружение: python -m venv venv. Это делают один раз в этой папке.</li>
+      <li>Активировать окружение. Без этого pip может поставить библиотеку не туда.</li>
+      <li>Установить библиотеки: pip install … Установка и import — разные шаги.</li>
+      <li>Написать код в VS Code или PyCharm и сохранить файл .py.</li>
+      <li>Сохранить зависимости: pip freeze &gt; requirements.txt, из того же активного окружения.</li>
+      <li>Запустить программу: python main.py. Если модуль не найден, сначала проверьте установку.</li>
     </ol>
   </div>
   <div class="foot"><span>Порядок важнее скорости</span><span>Дальше — Excel</span></div>
@@ -948,56 +919,35 @@ for row in wb.active.iter_rows(values_only=True):
   <div class="body">
     <h2>Соберите отчёт<br><span class="accent">по продажам</span></h2>
     <ol class="steps">
-      <li>Создайте окружение и установите pandas и openpyxl</li>
-      <li>Сделайте sales.xlsx с колонками «товар», «количество», «цена»</li>
-      <li>Прочитайте файл через pandas</li>
-      <li>Добавьте колонку: df["сумма"] = df["количество"] * df["цена"]</li>
-      <li>Сохраните результат в report.xlsx</li>
+      <li>Создайте окружение и установите pandas и openpyxl. Ставьте только после активации venv.</li>
+      <li>Сделайте sales.xlsx с колонками «товар», «количество», «цена». Имена должны совпасть с кодом.</li>
+      <li>Прочитайте файл через pandas. Файл должен лежать рядом с программой или путь нужно указать явно.</li>
+      <li>Добавьте колонку: df["сумма"] = df["количество"] * df["цена"]. Это расчёт по всей таблице сразу.</li>
+      <li>Сохраните результат в report.xlsx и откройте файл, чтобы проверить сумму глазами.</li>
     </ol>
   </div>
-  <div class="foot"><span>Можно сделать вдвоём: один пишет, второй проверяет файл</span><span>Потом короткий квиз</span></div>
+  <div class="foot"><span>Частая ошибка — другое имя колонки</span><span>Потом разберём типичные сбои</span></div>
   <aside class="notes">
-    <b>Что сказать.</b> Если занятие без компьютеров, пройдите шаги устно и покажите формулу суммы. Если компьютеры есть — дайте 8–12 минут.<br>
+    <b>Что сказать.</b> Если занятие без компьютеров, пройдите шаги устно и покажите формулу суммы. Если компьютеры есть, дайте время на файл.<br>
     <b>Акцент.</b> Установка только после активации venv. Имена колонок — точно как в файле.<br>
-    <b>Переход.</b> Квиз проверяет минимум, без новых тем.
+    <b>Переход.</b> Соберём ошибки, на которых новичок останавливается чаще всего.
   </aside>
 </section>
 
-<section class="slide" data-title="Квиз">
-  <div class="topbar"><span>Квиз</span><span class="counter"></span></div>
+<section class="slide" data-title="Частые ошибки">
+  <div class="topbar"><span>Итоги</span><span class="counter"></span></div>
   <div class="body">
-    <h2>Четыре вопроса залу<br><span class="accent">сначала ответ, потом раскрытие</span></h2>
-    <div class="quiz">
-      <div class="ask">
-        <div class="who">Вопрос 1</div>
-        <h3>Зачем в Python отступы из пробелов?</h3>
-        <button type="button" class="reveal">Показать ответ</button>
-        <div class="answer">Они обязательны: отступ задаёт, какие строки входят в условие, цикл или функцию.</div>
-      </div>
-      <div class="ask">
-        <div class="who">Вопрос 2</div>
-        <h3>Какой командой создать виртуальное окружение в папке проекта?</h3>
-        <button type="button" class="reveal">Показать ответ</button>
-        <div class="answer">python -m venv venv</div>
-      </div>
-      <div class="ask">
-        <div class="who">Вопрос 3</div>
-        <h3>Чем обычно устанавливают стороннюю библиотеку?</h3>
-        <button type="button" class="reveal">Показать ответ</button>
-        <div class="answer">Командой pip, например pip install pandas. Пакеты берутся из каталога PyPI.</div>
-      </div>
-      <div class="ask">
-        <div class="who">Вопрос 4</div>
-        <h3>Что открыть, если нужно посчитать и отфильтровать много строк Excel?</h3>
-        <button type="button" class="reveal">Показать ответ</button>
-        <div class="answer">pandas. Для точечных ячеек, стилей и формул рядом используют openpyxl.</div>
-      </div>
+    <h2>Четыре сбоя,<br><span class="accent">которые стоит узнать заранее</span></h2>
+    <div class="grid g2">
+      <div class="card c-coral"><b>Сломанный отступ</b><p>Пробелы обязательны: они задают, какие строки входят в if, цикл или функцию. Лишний сдвиг ломает запуск.</p></div>
+      <div class="card c-sun"><b>Окружение не создано</b><p>Команда создания: python -m venv venv. Потом окружение нужно активировать, иначе библиотеки уйдут не в проект.</p></div>
+      <div class="card c-sky"><b>Библиотека не установлена</b><p>Сторонний пакет ставят через pip, например pip install pandas. Пакеты берутся из каталога PyPI. import без установки даёт ошибку.</p></div>
+      <div class="card c-mint"><b>Не та библиотека для Excel</b><p>Много строк посчитать и отфильтровать — pandas. Ячейки, стили и формулы — openpyxl. Для .xlsx не начинайте с устаревших xlrd и xlwt.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Клик или Enter раскрывает следующий скрытый ответ</span><span>Зал отвечает до раскрытия</span></div>
+  <div class="foot"><span>Сначала прочитайте текст ошибки</span><span>Потом вернитесь к нужному шагу</span></div>
   <aside class="notes">
-    <b>Что сказать.</b> Идите по одному вопросу. Дайте залу ответить, затем раскройте. Enter раскрывает следующий ещё закрытый ответ на этом слайде.<br>
-    <b>Акцент.</b> Если ошиблись в вопросе 2, вернитесь к слайду про venv на одну минуту.<br>
+    <b>Что сказать.</b> Это не проверка зала, а карта возврата. Если программа не видит pandas, смотрите активацию и pip. Если не читается колонка, сверьте имя в файле.<br>
     <b>Переход.</b> Куда идти после этого минимума.
   </aside>
 </section>
@@ -1007,10 +957,10 @@ for row in wb.active.iter_rows(values_only=True):
   <div class="body">
     <h2>Минимум собран.<br><span class="accent">Дальше — регулярная практика</span></h2>
     <div class="grid g2">
-      <div class="card c-sun"><b>Каждый день</b><p>Короткие задачи лучше редких длинных рывков.</p></div>
-      <div class="card c-mint"><b>Следующие темы</b><p>Файлы, модули и пакеты, основы ООП.</p></div>
+      <div class="card c-sun"><b>Каждый день</b><p>Короткие задачи лучше редких длинных рывков. Сегодня достаточно повторить hello.py или отчёт по продажам.</p></div>
+      <div class="card c-mint"><b>Следующие темы</b><p>Файлы, модули и пакеты, основы ООП. Это следующий слой после переменных, функций и окружения.</p></div>
       <div class="card c-sky"><b>Материалы</b><p>Metanit, PythonWorld, Хендбук Яндекса по основам Python, Хабр: серия «Python и Excel».</p></div>
-      <div class="card c-berry"><b>Итог</b><p>Python прост в освоении, универсален и востребован.</p></div>
+      <div class="card c-berry"><b>Итог</b><p>Python прост в освоении, универсален и востребован. Минимум урока уже позволяет поставить язык и обработать таблицу.</p></div>
     </div>
   </div>
   <div class="foot"><span>Сначала повторите hello.py и venv</span><span>Потом шпаргалка команд</span></div>
@@ -1052,7 +1002,7 @@ for row in wb.active.iter_rows(values_only=True):
   <div class="body">
     <div class="kicker rise">Базовый минимум Python</div>
     <h1 class="rise">Поставьте язык,<br>напишите <span class="accent">hello.py</span>,<br>включите venv</h1>
-    <p class="lead rise">Дальше библиотека, файл Excel и маленькая задача каждый день. Вопросы залу можно задать ещё раз по шпаргалке.</p>
+    <p class="lead rise">Дальше библиотека, файл Excel и маленькая задача каждый день. Шпаргалка команд остаётся рядом, чтобы повторить маршрут без подсказки.</p>
   </div>
   <div class="foot"><span>Спасибо</span><span>O — вернуться к любому слайду</span></div>
   <aside class="notes">
@@ -1066,7 +1016,7 @@ for row in wb.active.iter_rows(values_only=True):
 
 <button type="button" class="navbtn prev" id="prev" aria-label="Предыдущий слайд">‹</button>
 <button type="button" class="navbtn next" id="next" aria-label="Следующий слайд">›</button>
-<div class="hints" id="hints">← → листать · O обзор · N заметки · Enter ответ · клик по коду повторяет набор</div>
+<div class="hints" id="hints">← → листать · O обзор · N заметки · клик по коду повторяет набор</div>
 
 <div class="notes-panel" id="notesPanel" aria-hidden="true">
   <div class="sheet">
@@ -1190,16 +1140,6 @@ for row in wb.active.iter_rows(values_only=True):
     if (overview.classList.contains("open")) renderOverview(ovSearch.value);
   }
 
-  function revealNext() {
-    const asks = Array.from(current().querySelectorAll(".ask"));
-    const pending = asks.find((ask) => !ask.classList.contains("revealed"));
-    if (!pending) return false;
-    pending.classList.add("revealed");
-    const btn = pending.querySelector(".reveal");
-    if (btn) btn.textContent = "Ответ показан";
-    return true;
-  }
-
   function syncHints() {
     const busy = notesPanel.classList.contains("open") || overview.classList.contains("open");
     hints.classList.toggle("hide", busy);
@@ -1233,13 +1173,6 @@ for row in wb.active.iter_rows(values_only=True):
   document.getElementById("prev").addEventListener("click", () => go(index - 1));
 
   document.getElementById("deck").addEventListener("click", (event) => {
-    const reveal = event.target.closest(".reveal");
-    if (reveal) {
-      const ask = reveal.closest(".ask");
-      ask.classList.add("revealed");
-      reveal.textContent = "Ответ показан";
-      return;
-    }
     const pre = event.target.closest("pre[data-type]");
     if (pre) playTyping(current());
   });
@@ -1268,9 +1201,6 @@ for row in wb.active.iter_rows(values_only=True):
       event.preventDefault();
       notesPanel.classList.contains("open") ? closeNotes() : openNotes();
       return;
-    }
-    if (event.key === "Enter" || event.key === "r" || event.key === "R" || event.key === "к" || event.key === "К") {
-      if (revealNext()) { event.preventDefault(); return; }
     }
     if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") {
       event.preventDefault();
