@@ -410,7 +410,7 @@ pre {
       <div class="card c-coral"><b>Частая ошибка</b><p>На Windows команда не находится. Почти всегда при установке не отметили Add Python to PATH.</p></div>
       <div class="card c-sun"><b>Почему это важно</b><p>Пока терминал не видит Python, нельзя запустить hello.py и нельзя создать окружение. Сначала проверка, потом код.</p></div>
     </div>
-    <div class="card c-mint" style="margin-top:12px"><b>Если нашлась не та программа</b><p>python и python3 могут указывать на разные установки. Пользуйтесь той командой, которая показывает Python 3, и дальше запускайте файлы ею же.</p></div>
+    <div class="card c-mint" style="margin-top:12px"><b>Если нашлась не та программа</b><p>python и python3 могут указывать на разные установки. Пока окружение не включено, пользуйтесь той командой, которая показывает Python 3. После активации venv запускайте файлы командой python: на Windows окружение открывает именно её.</p></div>
   </div>
   <div class="foot"><span>Сначала версия, потом редактор</span><span>pip --version проверяет установщик пакетов, не сам язык</span></div>
   <aside class="notes">
@@ -809,7 +809,7 @@ print(data)</pre>
       <li>Установить библиотеки: pip install … Установка и import — разные шаги.</li>
       <li>Написать код в VS Code или PyCharm и сохранить файл .py.</li>
       <li>Сохранить зависимости: pip freeze &gt; requirements.txt, из того же активного окружения.</li>
-      <li>Запустить программу: python main.py или python3 main.py. Если модуль не найден, сначала проверьте установку.</li>
+      <li>Запустить программу: python main.py. Окружение уже активно, поэтому нужна команда python, а не python3. Если модуль не найден, сначала проверьте установку.</li>
     </ol>
   </div>
   <div class="foot"><span>Порядок важнее скорости</span><span>Дальше — Excel</span></div>
@@ -985,13 +985,13 @@ for row in wb.active.iter_rows(values_only=True):
         <tr><td>Установить библиотеку</td><td>pip install имя</td></tr>
         <tr><td>Сохранить зависимости</td><td>pip freeze &gt; requirements.txt</td></tr>
         <tr><td>Установить из файла</td><td>pip install -r requirements.txt</td></tr>
-        <tr><td>Запустить программу</td><td>python main.py или python3 main.py</td></tr>
+        <tr><td>Запустить программу</td><td>python main.py</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="foot"><span>Этот слайд удобно оставить на экране в конце</span><span>deactivate выключает окружение</span></div>
+  <div class="foot"><span>После активации venv запускайте файл командой python</span><span>deactivate выключает окружение</span></div>
   <aside class="notes">
-    <b>Что сказать.</b> Пройдите таблицу сверху вниз как маршрут первого проекта. Напомните разницу активации Windows и Linux/macOS. Если проверка версии сработала только через python3, дальше тоже используйте python3: для venv и для запуска файла.<br>
+    <b>Что сказать.</b> Пройдите таблицу сверху вниз как маршрут первого проекта. Напомните разницу активации Windows и Linux/macOS. python3 нужен, чтобы найти Python 3 и создать окружение. После активации запускайте файл командой python: на Windows python3 может уйти в глобальную установку и не увидеть библиотеки проекта.<br>
     <b>Переход.</b> Финальный слайд.
   </aside>
 </section>
