@@ -37,8 +37,8 @@ button { font: inherit; cursor: pointer; }
     radial-gradient(640px 360px at 90% 110%, rgba(255, 79, 154, .28), transparent 55%),
     var(--cream);
 }
-.slide.active { display: flex; flex-direction: column; animation: slideIn .48s cubic-bezier(.2,.8,.2,1); }
-.slide.leaving { display: flex; flex-direction: column; animation: slideOut .28s ease forwards; pointer-events: none; }
+.slide.active { display: flex; flex-direction: column; z-index: 2; animation: slideIn .48s cubic-bezier(.2,.8,.2,1); }
+.slide.leaving { display: flex; flex-direction: column; z-index: 1; animation: slideOut .28s ease forwards; pointer-events: none; }
 @keyframes slideIn { from { opacity: 0; transform: translateX(36px) scale(.985); } to { opacity: 1; transform: none; } }
 @keyframes slideOut { to { opacity: 0; transform: translateX(-28px) scale(.99); } }
 .slide.chapter {
@@ -99,7 +99,8 @@ h2 { font-size: clamp(26px, 3.6vw, 46px); }
   box-shadow: 0 10px 24px rgba(28, 20, 51, .08);
   border: 3px solid transparent;
 }
-.card b { display: block; margin-bottom: 4px; font-size: 1.05em; }
+.card > b { display: block; margin-bottom: 4px; font-size: 1.05em; }
+.card p b { font-weight: 800; }
 .card p, .card span, .card li { margin: 0; color: var(--muted); font-size: clamp(13px, 1.25vw, 16px); line-height: 1.35; }
 .card ul { margin: 6px 0 0; padding-left: 1.1em; }
 .c-sun { border-color: var(--sun); background: #fff8dc; }
@@ -251,7 +252,8 @@ pre {
   .foot { bottom: 58px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .slide.active, .slide.leaving, .orbs i, .slide.active .rise, .slide.active .grid .card, .slide.active .route .card, .ask.revealed .answer, .caret { animation: none; }
+  .slide.active, .orbs i, .slide.active .rise, .slide.active .grid .card, .slide.active .route .card, .ask.revealed .answer, .caret { animation: none; }
+  .slide.leaving { display: none; animation: none; }
 }
 </style>
 </head>
@@ -1176,8 +1178,10 @@ for row in wb.active.iter_rows(values_only=True):
     slides.forEach((s) => s.classList.remove("leaving"));
     prev.classList.remove("active");
     prev.classList.add("leaving");
+    prev.scrollTop = 0;
     index = target;
     const slide = slides[index];
+    slide.scrollTop = 0;
     slide.classList.add("active");
     bar.style.width = ((index + 1) / slides.length * 100) + "%";
     leaveTimer = setTimeout(() => prev.classList.remove("leaving"), 280);
@@ -1247,6 +1251,7 @@ for row in wb.active.iter_rows(values_only=True):
 
   document.addEventListener("keydown", (event) => {
     const typingSearch = event.target === ovSearch;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.key === "Escape") {
       closeOverview();
       closeNotes();
@@ -1258,12 +1263,12 @@ for row in wb.active.iter_rows(values_only=True):
       overview.classList.contains("open") ? closeOverview() : openOverview();
       return;
     }
+    if (overview.classList.contains("open")) return;
     if (event.key === "n" || event.key === "N" || event.key === "т" || event.key === "Т") {
       event.preventDefault();
       notesPanel.classList.contains("open") ? closeNotes() : openNotes();
       return;
     }
-    if (overview.classList.contains("open")) return;
     if (event.key === "Enter" || event.key === "r" || event.key === "R" || event.key === "к" || event.key === "К") {
       if (revealNext()) { event.preventDefault(); return; }
     }
