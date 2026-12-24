@@ -471,7 +471,7 @@ pre {
       <ol class="steps">
         <li>Сохраните код в файл <b>hello.py</b>. Расширение .py говорит системе, что это программа Python.</li>
         <li>Откройте терминал в папке с файлом. Иначе команда не найдёт hello.py.</li>
-        <li>Запустите: <b>python hello.py</b>. print показывает текст, кавычки держат строку.</li>
+        <li>Запустите той же командой, которая показала Python 3: <b>python hello.py</b> или <b>python3 hello.py</b>. print показывает текст, кавычки держат строку.</li>
         <li>На экране появится: Привет, мир! Если команда не находится, вернитесь к проверке версии.</li>
       </ol>
     </div>
@@ -637,7 +637,7 @@ venv\Scripts\activate
 deactivate</pre>
       </div>
       <div class="grid">
-        <div class="card c-sun"><b>Создание</b><p>python -m venv venv — один раз в папке проекта.</p></div>
+        <div class="card c-sun"><b>Создание</b><p>python -m venv venv — один раз в папке проекта. Если версию показал python3, создайте окружение командой python3 -m venv venv.</p></div>
         <div class="card c-mint"><b>Включение</b><p>Linux и macOS: source venv/bin/activate. Windows: venv\Scripts\activate.</p></div>
         <div class="card c-grape"><b>Признак</b><p>В начале строки терминала появляется (venv). Всё установленное попадает только сюда.</p></div>
       </div>
@@ -683,7 +683,7 @@ matplotlib==3.9.0</pre>
     <h2>В Git кладут список библиотек,<br><span class="accent">а папку venv собирают заново</span></h2>
     <div class="grid g2">
       <div class="card c-mint"><b>Хранить: requirements.txt</b><p>Файл лежит в корне проекта. По нему на другом компьютере ставят те же библиотеки командой pip install -r requirements.txt.</p></div>
-      <div class="card c-coral"><b>Не хранить: папку venv</b><p>Она тяжёлая и привязана к этому компьютеру. Её создают снова: python -m venv venv, затем установка из файла.</p></div>
+      <div class="card c-coral"><b>Не хранить: папку venv</b><p>Она тяжёлая и привязана к этому компьютеру. Её создают снова той же командой, что показала Python 3: python -m venv venv или python3 -m venv venv, затем установка из файла.</p></div>
     </div>
     <div class="card c-sun" style="margin-top:12px"><b>Почему так</b><p>Коллеге нужен код и список зависимостей. Тысячи файлов окружения ему не помогают: на новой машине окружение всё равно собирают заново.</p></div>
   </div>
@@ -804,12 +804,12 @@ print(data)</pre>
     <h2>Семь шагов<br><span class="accent">обычного проекта</span></h2>
     <ol class="steps">
       <li>Создать папку проекта. Так код, окружение и файлы лежат вместе.</li>
-      <li>Создать окружение: python -m venv venv. Это делают один раз в этой папке.</li>
+      <li>Создать окружение: python -m venv venv или python3 -m venv venv. Берите команду, которая показала Python 3. Это делают один раз в этой папке.</li>
       <li>Активировать окружение. Без этого pip может поставить библиотеку не туда.</li>
       <li>Установить библиотеки: pip install … Установка и import — разные шаги.</li>
       <li>Написать код в VS Code или PyCharm и сохранить файл .py.</li>
       <li>Сохранить зависимости: pip freeze &gt; requirements.txt, из того же активного окружения.</li>
-      <li>Запустить программу: python main.py. Если модуль не найден, сначала проверьте установку.</li>
+      <li>Запустить программу: python main.py или python3 main.py. Если модуль не найден, сначала проверьте установку.</li>
     </ol>
   </div>
   <div class="foot"><span>Порядок важнее скорости</span><span>Дальше — Excel</span></div>
@@ -940,7 +940,7 @@ for row in wb.active.iter_rows(values_only=True):
     <h2>Четыре сбоя,<br><span class="accent">которые стоит узнать заранее</span></h2>
     <div class="grid g2">
       <div class="card c-coral"><b>Сломанный отступ</b><p>Пробелы обязательны: они задают, какие строки входят в if, цикл или функцию. Лишний сдвиг ломает запуск.</p></div>
-      <div class="card c-sun"><b>Окружение не создано</b><p>Команда создания: python -m venv venv. Потом окружение нужно активировать, иначе библиотеки уйдут не в проект.</p></div>
+      <div class="card c-sun"><b>Окружение не создано</b><p>Команда создания: python -m venv venv или python3 -m venv venv. Потом окружение нужно активировать, иначе библиотеки уйдут не в проект.</p></div>
       <div class="card c-sky"><b>Библиотека не установлена</b><p>Сторонний пакет ставят через pip, например pip install pandas. Пакеты берутся из каталога PyPI. import без установки даёт ошибку.</p></div>
       <div class="card c-mint"><b>Не та библиотека для Excel</b><p>Много строк посчитать и отфильтровать — pandas. Ячейки, стили и формулы — openpyxl. Для .xlsx не начинайте с устаревших xlrd и xlwt.</p></div>
     </div>
@@ -978,20 +978,20 @@ for row in wb.active.iter_rows(values_only=True):
     <table class="table">
       <thead><tr><th>Действие</th><th>Команда</th></tr></thead>
       <tbody>
-        <tr><td>Проверить версию</td><td>python --version</td></tr>
-        <tr><td>Создать окружение</td><td>python -m venv venv</td></tr>
+        <tr><td>Проверить версию</td><td>python --version или python3 --version</td></tr>
+        <tr><td>Создать окружение</td><td>python -m venv venv или python3 -m venv venv</td></tr>
         <tr><td>Активировать на Windows</td><td>venv\Scripts\activate</td></tr>
         <tr><td>Активировать на Linux и macOS</td><td>source venv/bin/activate</td></tr>
         <tr><td>Установить библиотеку</td><td>pip install имя</td></tr>
         <tr><td>Сохранить зависимости</td><td>pip freeze &gt; requirements.txt</td></tr>
         <tr><td>Установить из файла</td><td>pip install -r requirements.txt</td></tr>
-        <tr><td>Запустить программу</td><td>python main.py</td></tr>
+        <tr><td>Запустить программу</td><td>python main.py или python3 main.py</td></tr>
       </tbody>
     </table>
   </div>
   <div class="foot"><span>Этот слайд удобно оставить на экране в конце</span><span>deactivate выключает окружение</span></div>
   <aside class="notes">
-    <b>Что сказать.</b> Пройдите таблицу сверху вниз как маршрут первого проекта. Напомните разницу активации Windows и Linux/macOS.<br>
+    <b>Что сказать.</b> Пройдите таблицу сверху вниз как маршрут первого проекта. Напомните разницу активации Windows и Linux/macOS. Если проверка версии сработала только через python3, дальше тоже используйте python3: для venv и для запуска файла.<br>
     <b>Переход.</b> Финальный слайд.
   </aside>
 </section>
